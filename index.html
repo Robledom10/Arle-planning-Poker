@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>Planning Poker</title>
+	<link rel="stylesheet" href="styles/style.css" />
+</head>
+
+<body>
+	<div class="container">
+		<h1>🃏 Planning Poker</h1> <!-- Sprint e Historia activa -->
+		<section class="contexto">
+			<p><strong>Sprint activo:</strong> <span id="sprintActivo">—</span></p>
+			<p><strong>Historia activa:</strong> <span id="historiaActiva">—</span></p>
+		</section> <!-- Gestión de Sprint e Historia -->
+		<section class="row">
+			<div class="field"> <label for="sprint-name">Sprint</label> <input type="text" id="sprint-name"
+					placeholder="Ej: Sprint 1" /> </div>
+			<div class="field"> <label for="story-text">Historia de usuario</label> <input type="text" id="story-text"
+					placeholder="Ej: Como usuario quiero..." /> </div>
+			<div class="field"> <label for="story-points">Puntos (opcional)</label> <input type="number"
+					id="story-points" placeholder="Ej: 5" /> </div> <button id="guardarHistoria"
+				class="btn primary">Guardar Historia</button>
+		</section> <!-- Integrantes con cartas propias -->
+		<section>
+			<h2>Integrantes</h2>
+			<div class="integrantes-bar"> <input type="text" id="nuevoIntegrante" placeholder="Nombre del integrante" />
+				<button id="agregarIntegrante" class="btn">+ Agregar</button>
+			</div>
+			<div id="integrantes-container" class="integrantes-container">
+				<!-- Aquí se agregan dinámicamente los integrantes con sus cartas -->
+			</div>
+		</section> <!-- Acciones -->
+		<section class="acciones"> <button id="btnRevelar" class="btn primary">🔍 Revelar</button> <button
+				id="btnRevotar" class="btn">🔄 Revotar</button> <button id="btnExportar" class="btn">📥 Exportar
+				CSV</button> </section>
+		<!-- Resultado + Votos -->
+		<section class="resultado">
+			<h2>Resultado</h2>
+			<p id="stats">Sin votos aún.</p>
+			<h3>Votos actuales</h3>
+			<ul id="votosList" class="votos-list"></ul>
+		</section> <!-- Historial -->
+		<section class="historial">
+			<h2>📜 Historial</h2>
+			<ul id="history-list"></ul>
+		</section>
+		<footer>
+			<p>Planning Poker - Proyecto Ágil</p>
+		</footer>
+	</div>
+	<script src="js/app.js"></script>
+</body>
+
+</html>
